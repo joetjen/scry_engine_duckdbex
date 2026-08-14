@@ -191,9 +191,13 @@ defmodule Scry.Engine.Duckdbex.WhereTranslator do
   @spec identifier?(term()) :: boolean()
   def identifier?(field), do: is_binary(field) and Regex.match?(@identifier, field)
 
-  # See this module's own moduledoc, "A DateTime.t()/NaiveDateTime.t()
-  # literal binds as a plain string" -- DuckDB casts a bound VARCHAR
-  # parameter to TIMESTAMP for a comparison, confirmed directly.
+  @doc """
+  `{:ok, bound_value}` for a value with a direct DuckDB bind-parameter
+  translation, `:error` otherwise. See this module's own moduledoc, "A
+  `DateTime.t()`/`NaiveDateTime.t()` literal binds as a plain string"
+  -- DuckDB casts a bound `VARCHAR` parameter to `TIMESTAMP` for a
+  comparison, confirmed directly.
+  """
   @spec bind_value(term()) :: {:ok, String.t() | integer() | float() | boolean()} | :error
   def bind_value(%DateTime{} = value), do: {:ok, DateTime.to_iso8601(value)}
   def bind_value(%NaiveDateTime{} = value), do: {:ok, NaiveDateTime.to_string(value)}
