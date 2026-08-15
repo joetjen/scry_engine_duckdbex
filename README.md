@@ -14,9 +14,8 @@ Kind-independent by construction, like every engine in this family: it
 only ever sees the `source`/`Scry.Core.Query.t()` shapes already
 produced once any kind-specific vocabulary has been lowered away.
 
-Source: <https://github.com/joetjen/scry_engine_duckdbex>. Specs live
-in the separate [`scry`](https://github.com/joetjen/scry) repository;
-the behaviour this implements lives in
+Source: <https://github.com/joetjen/scry_engine_duckdbex>. The
+behaviour this implements lives in
 [`scry_core`](https://github.com/joetjen/scry_core).
 
 ## Usage

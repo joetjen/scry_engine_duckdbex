@@ -3,7 +3,7 @@ defmodule Scry.Engine.Duckdbex.Conn do
   Wraps an already-open DuckDB `db()`/`connection()` pair -- opened
   once via `open/2` and meant to be reused across many `Scry.Engine.
   Duckdbex.execute/3` calls, matching the connection/config struct
-  every real adapter exposes (impl_spec.md §2). `duckdbex`'s own API
+  every real adapter exposes. `duckdbex`'s own API
   splits a database handle (`Duckdbex.db()`) from a connection handle
   (`Duckdbex.connection()`, created *from* a `db()`) -- every query
   call takes the connection, not the database, but the database
