@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.Duckdbex` -- a real, kind-independent `Scry.Core.EngineBehaviour` implementation over DuckDB via the `duckdbex` driver, modeled directly on `scry_engine_exqlite`'s own single-authoritative-`execute/3` architecture. `SqlCompiler` compiles the entire flat query (`WHERE`/`GROUP BY`/aggregates/`ORDER BY`/`DISTINCT`/`LIMIT`/`OFFSET`/projection) into one native SQL statement, all or nothing.
